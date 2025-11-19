@@ -23,8 +23,11 @@ namespace Gravity_Control_Shell_Part
             }
         }
     }
+    [HarmonyPatch]
     public class GravityControlModule
     {
+        //...
+        //Rest of class stubbed out
         internal static void UIMethod(PickerTab instance, ScreenSegmentStandard screen)
         {
             for (int i = 0; i < instance._focus.EditorModel.PartCount; i++)
@@ -41,6 +44,28 @@ namespace Gravity_Control_Shell_Part
                         paramStub.P2.Us = f;
                     }, new ToolTip("The module will add this multiple of gravity to the shell (Only if it is above normal gravity the shell is currently experiencing).", 200f)));
                 }
+            }
+        }
+        
+
+        //Example Patch
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(AdvPooledProjectile), nameof(AdvPooledProjectile.ActivateHere))]
+        static void PatchGravity(ShellModel shellModel, AdvPooledProjectile __instance)
+        {
+            float num = 0;
+            for (int k = 0; k < shellModel.PartParams.Parameters.Count; k++)
+            {
+                ShellModuleParams shellParam = shellModel.PartParams.Parameters[k];
+                if (shellParam.Type == gravityControlType)
+                {
+                    num += shellModel.PartParams.Parameters[k].P1;
+                    AdvLogger.LogInfo($"{shellModel.PartParams.Parameters[k].Type}, {shellModel.PartParams.Parameters[k].P1}");
+                }
+            }
+            if (num != 0f)
+            {
+                minimumGravity(__instance) = StaticPhysics.GetGravityForAltitude(0).y * num;
             }
         }
     }
