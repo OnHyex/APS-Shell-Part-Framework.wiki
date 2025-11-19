@@ -32,6 +32,7 @@ namespace Gravity_Control_Shell_Part
             module.DefaultParameters.P1 = 10;
         }
         internal static ShellModule module;
+        //Can use this ShellModuleType for determining if its your shell part in patches
         internal static ShellModuleType? gravityControlType;
     }
 }
