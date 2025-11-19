@@ -1,3 +1,8 @@
+`C# APSShellManager.TryAddToShellDictionary(ShellModule shell, out ShellModuleType type)`
+
+
+
+
 ## Example
 ```C#
 namespace Gravity_Control_Shell_Part
