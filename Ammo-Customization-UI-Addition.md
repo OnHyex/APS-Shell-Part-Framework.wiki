@@ -17,6 +17,9 @@ namespace Gravity_Control_Shell_Part
         {
             //...
             //Stubbed out the rest of the OnStart Method
+
+            //Registering UI method to the event
+
             try 
             {
                 APSShellManager.APSShellCustomizerUIUpdate += GravityControlModule.UIMethod;
@@ -32,6 +35,9 @@ namespace Gravity_Control_Shell_Part
     {
         //...
         //Rest of class stubbed out
+
+        //Example UI method for storing data about the gravity multiplier for this
+
         internal static void UIMethod(PickerTab instance, ScreenSegmentStandard screen)
         {
             for (int i = 0; i < instance._focus.EditorModel.PartCount; i++)
@@ -52,7 +58,8 @@ namespace Gravity_Control_Shell_Part
         }
         
 
-        //Example Patch
+        //Example Patch for applying the adjusted gravity multiplier from the customization ui
+
         [HarmonyPostfix]
         [HarmonyPatch(typeof(AdvPooledProjectile), nameof(AdvPooledProjectile.ActivateHere))]
         static void PatchGravity(ShellModel shellModel, AdvPooledProjectile __instance)
