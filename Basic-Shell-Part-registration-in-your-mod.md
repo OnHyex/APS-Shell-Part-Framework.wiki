@@ -24,5 +24,15 @@ namespace Gravity_Control_Shell_Part
             }
         }
     }
+    public class GravityControlModule
+    {
+        static GravityControlModule()
+        {
+            module = new ShellModule("Gravity Control Module", "Module allows an adjustable amount of gravity to be added to the shell independet of normal gravity. This will only apply if the added gravity by these shell modules is more than the amount of gravity the shell is currently experiencing.", new GameObjectLoader("R_Aps/adv shell rectifier"), ShellPlacement.ShellAny, ShellCategory.Utility, -1, 1, 1, 1, 1);
+            module.DefaultParameters.P1 = 10;
+        }
+        internal static ShellModule module;
+        internal static ShellModuleType? gravityControlType;
+    }
 }
 ```
