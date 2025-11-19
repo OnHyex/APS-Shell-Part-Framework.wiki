@@ -25,21 +25,22 @@ namespace Gravity_Control_Shell_Part
     }
     public class GravityControlModule
     {
-    internal static void UIMethod(PickerTab instance, ScreenSegmentStandard screen)
-    {
-        for (int i = 0; i < instance._focus.EditorModel.PartCount; i++)
+        internal static void UIMethod(PickerTab instance, ScreenSegmentStandard screen)
         {
-            ShellModule partFromIndex = instance._focus.EditorModel.GetPartFromIndex(i);
-            ShellModuleParamStub paramStub = instance._focus.EditorModel.GetParamFromIndex(i);
-            ShellModuleParams shellModuleParams = paramStub.DeepCopy();
-            if (partFromIndex.Type == gravityControlType)
+            for (int i = 0; i < instance._focus.EditorModel.PartCount; i++)
             {
-                screen.AddInterpretter<SubjectiveFloatClampedWithNub<ShellModuleParams>>(SubjectiveFloatClampedWithNub<ShellModuleParams>.Quick(shellModuleParams, 0.0f, 100f, 0.01f, M.m<ShellModuleParams>((ShellModuleParams I) => I.P1), "Multiple of base gravity x{0}", delegate (ShellModuleParams I, float f)
+                ShellModule partFromIndex = instance._focus.EditorModel.GetPartFromIndex(i);
+                ShellModuleParamStub paramStub = instance._focus.EditorModel.GetParamFromIndex(i);
+                ShellModuleParams shellModuleParams = paramStub.DeepCopy();
+                if (partFromIndex.Type == gravityControlType)
                 {
-                    I.P1 = f;
-                    paramStub.P1.Us = f;
-                    paramStub.P2.Us = f;
-                }, new ToolTip("The module will add this multiple of gravity to the shell (Only if it is above normal gravity the shell is currently experiencing).", 200f)));
+                    screen.AddInterpretter<SubjectiveFloatClampedWithNub<ShellModuleParams>>(SubjectiveFloatClampedWithNub<ShellModuleParams>.Quick(shellModuleParams, 0.0f, 100f, 0.01f, M.m<ShellModuleParams>((ShellModuleParams I) => I.P1), "Multiple of base gravity x{0}", delegate (ShellModuleParams I, float f)
+                    {
+                        I.P1 = f;
+                        paramStub.P1.Us = f;
+                        paramStub.P2.Us = f;
+                    }, new ToolTip("The module will add this multiple of gravity to the shell (Only if it is above normal gravity the shell is currently experiencing).", 200f)));
+                }
             }
         }
     }
