@@ -1,4 +1,4 @@
-##API Method
+# API Method
 `C# APSShellManager.TryAddToShellDictionary(ShellModule shell, out ShellModuleType type)`
 The method above returns a bool as to if the addition of your ShellModule succeeded or not.
 It also returns out the ShellModuleType that was actually assigned to the shell when it was added to the dictionary so that you can use the returned out type to determine if a module is your added part in harmony patches.
