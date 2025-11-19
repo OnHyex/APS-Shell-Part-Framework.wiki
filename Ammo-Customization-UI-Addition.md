@@ -1,6 +1,10 @@
 # Introduction
 The APS Shell Part Framework provides a subscribable event APSShellManager.APSShellCustomizerUIUpdate that can take a method to be run in the ammo customizer ui.
 
+As customization for base game shell modules use dedicated variable such as for frag angle or frag offset we cannot do this as there are unused fields.
+
+Instead what we can do is use the ShellModuleParams.P1, P2, and P3 to store any data we want to be able to customize about a shell part as those seem to be extra for internal processing.
+
 ## Example
 ```C#
 namespace Gravity_Control_Shell_Part
