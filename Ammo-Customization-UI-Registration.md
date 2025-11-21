@@ -30,7 +30,6 @@ namespace Gravity_Control_Shell_Part
             }
         }
     }
-    [HarmonyPatch]
     public class GravityControlModule
     {
         //...
