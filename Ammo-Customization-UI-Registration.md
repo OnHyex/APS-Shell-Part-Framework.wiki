@@ -49,6 +49,7 @@ namespace Gravity_Control_Shell_Part
                 ShellModuleParams shellModuleParams = paramStub.DeepCopy();
                 if (partFromIndex.Type == gravityControlType)
                 {
+                    //Do note while this code only references P1 I believe you can store separate values in P2 and P3 to have up to three options per part
                     screen.AddInterpretter<SubjectiveFloatClampedWithNub<ShellModuleParams>>
                     (
                          SubjectiveFloatClampedWithNub<ShellModuleParams>.Quick
@@ -63,7 +64,6 @@ namespace Gravity_Control_Shell_Part
                               {
                                   I.P1 = f;
                                   paramStub.P1.Us = f;
-                                  paramStub.P2.Us = f;
                               },
                               new ToolTip("The module will add this multiple of gravity to the shell (Only if it is above normal gravity the shell is currently experiencing).", 200f)
                          )
