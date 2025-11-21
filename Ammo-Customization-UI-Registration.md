@@ -49,7 +49,7 @@ namespace Gravity_Control_Shell_Part
                 ShellModuleParams shellModuleParams = paramStub.DeepCopy();
                 if (partFromIndex.Type == gravityControlType)
                 {
-                    //Do note while this code only references P1 I believe you can store separate values in P2 and P3 to have up to three options per part
+                    //Do note while this code only references P1 you can store separate values in P2 and P3 to have up to three options per part
                     screen.AddInterpretter<SubjectiveFloatClampedWithNub<ShellModuleParams>>
                     (
                          SubjectiveFloatClampedWithNub<ShellModuleParams>.Quick
