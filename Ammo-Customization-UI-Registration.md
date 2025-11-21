@@ -40,6 +40,8 @@ namespace Gravity_Control_Shell_Part
 
         internal static void UIMethod(PickerTab instance, ScreenSegmentStandard screen)
         {
+            //Replicating for logic of the PickerTab.ShowCustomisationOfParts()
+            //The ScreenSegmentStandard and instance of the PickerTab are retrieved by being inside of a transpiler
             for (int i = 0; i < instance._focus.EditorModel.PartCount; i++)
             {
                 ShellModule partFromIndex = instance._focus.EditorModel.GetPartFromIndex(i);
@@ -47,16 +49,28 @@ namespace Gravity_Control_Shell_Part
                 ShellModuleParams shellModuleParams = paramStub.DeepCopy();
                 if (partFromIndex.Type == gravityControlType)
                 {
-                    screen.AddInterpretter<SubjectiveFloatClampedWithNub<ShellModuleParams>>(SubjectiveFloatClampedWithNub<ShellModuleParams>.Quick(shellModuleParams, 0.0f, 100f, 0.01f, M.m<ShellModuleParams>((ShellModuleParams I) => I.P1), "Multiple of base gravity x{0}", delegate (ShellModuleParams I, float f)
-                    {
-                        I.P1 = f;
-                        paramStub.P1.Us = f;
-                        paramStub.P2.Us = f;
-                    }, new ToolTip("The module will add this multiple of gravity to the shell (Only if it is above normal gravity the shell is currently experiencing).", 200f)));
+                    screen.AddInterpretter<SubjectiveFloatClampedWithNub<ShellModuleParams>>
+                    (
+                         SubjectiveFloatClampedWithNub<ShellModuleParams>.Quick
+                         (
+                              shellModuleParams,
+                              0.0f,
+                              100f,
+                              0.01f,
+                              M.m<ShellModuleParams>((ShellModuleParams I) => I.P1), // This produces a delegate the ui calls to return a value to replace the {0} in the next string
+                              "Multiple of base gravity x{0}",
+                              delegate (ShellModuleParams I, float f)
+                              {
+                                  I.P1 = f;
+                                  paramStub.P1.Us = f;
+                                  paramStub.P2.Us = f;
+                              },
+                              new ToolTip("The module will add this multiple of gravity to the shell (Only if it is above normal gravity the shell is currently experiencing).", 200f)
+                         )
+                    );
                 }
             }
         }
-        
 
         //Example Patch for applying the adjusted gravity multiplier from the customization ui
 
